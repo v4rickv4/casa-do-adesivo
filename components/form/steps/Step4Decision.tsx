@@ -78,6 +78,7 @@ export function Step4Decision({ form }: StepProps) {
   return (
     <div className="space-y-6">
       <FieldWrapper
+        id="decisionRole"
         label="Qual é o seu papel na decisão de compra?"
         required
         asFieldset
@@ -101,6 +102,7 @@ export function Step4Decision({ form }: StepProps) {
       </FieldWrapper>
 
       <FieldWrapper
+        id="otherApprovers"
         label="Quem mais precisa aprovar?"
         required
         asFieldset
@@ -162,6 +164,7 @@ export function Step4Decision({ form }: StepProps) {
       ) : null}
 
       <FieldWrapper
+        id="formalHiringProcess"
         label="Existe algum processo formal de contratação?"
         required
         asFieldset

@@ -29,6 +29,7 @@ export function Step3Investment({ form }: StepProps) {
   return (
     <div className="space-y-6">
       <FieldWrapper
+        id="hasBudgetDefined"
         label="Você já tem um orçamento definido para este projeto?"
         required
         asFieldset
@@ -55,6 +56,7 @@ export function Step3Investment({ form }: StepProps) {
       </FieldWrapper>
 
       <FieldWrapper
+        id="investmentRange"
         label="Faixa de investimento prevista"
         required
         asFieldset
@@ -82,6 +84,7 @@ export function Step3Investment({ form }: StepProps) {
       </FieldWrapper>
 
       <FieldWrapper
+        id="paymentMethod"
         label="Forma de pagamento preferida"
         required
         asFieldset

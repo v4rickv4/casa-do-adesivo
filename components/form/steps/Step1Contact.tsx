@@ -136,6 +136,7 @@ export function Step1Contact({ form, onInteraction }: StepProps) {
       </div>
 
       <FieldWrapper
+        id="segment"
         label="Segmento da empresa"
         required
         asFieldset
@@ -189,6 +190,7 @@ export function Step1Contact({ form, onInteraction }: StepProps) {
       </FieldWrapper>
 
       <FieldWrapper
+        id="howDidYouHear"
         label="Como conheceu a Em Foco?"
         asFieldset
         error={errors.howDidYouHear?.message}

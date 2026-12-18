@@ -57,6 +57,7 @@ export function Step2Need({ form }: StepProps) {
   return (
     <div className="space-y-6">
       <FieldWrapper
+        id="services"
         label="Qual serviço você procura?"
         required
         asFieldset
@@ -102,6 +103,7 @@ export function Step2Need({ form }: StepProps) {
       </FieldWrapper>
 
       <FieldWrapper
+        id="projectObjective"
         label="Qual o principal objetivo do projeto?"
         required
         asFieldset
@@ -155,6 +157,7 @@ export function Step2Need({ form }: StepProps) {
       </FieldWrapper>
 
       <FieldWrapper
+        id="surfaceTypes"
         label="Tipo de veículo / superfície"
         required
         asFieldset
@@ -206,6 +209,7 @@ export function Step2Need({ form }: StepProps) {
 
       <div className="grid gap-6 sm:grid-cols-2">
         <FieldWrapper
+          id="quantity"
           label="Quantidade de veículos ou peças"
           required
           asFieldset
@@ -233,6 +237,7 @@ export function Step2Need({ form }: StepProps) {
         </FieldWrapper>
 
         <FieldWrapper
+          id="artworkStatus"
           label="Sobre a arte / identidade visual"
           required
           asFieldset
@@ -276,6 +281,7 @@ export function Step2Need({ form }: StepProps) {
       </FieldWrapper>
 
       <FieldWrapper
+        id="importance"
         label="Qual a importância desse projeto para o seu negócio hoje?"
         required
         asFieldset

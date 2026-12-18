@@ -73,7 +73,7 @@ export function CookieConsentBanner() {
 
   if (consent.preference !== "pending" && !showCustomize) {
     return (
-      <div className="fixed bottom-3 left-3 z-40">
+      <div className="fixed bottom-4 right-4 z-40">
         <button
           type="button"
           onClick={() => {

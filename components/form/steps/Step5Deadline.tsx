@@ -53,6 +53,7 @@ export function Step5Deadline({ form, onTurnstileTokenChange }: StepProps) {
   return (
     <div className="space-y-6">
       <FieldWrapper
+        id="desiredDeadline"
         label="Para quando você precisa do serviço pronto?"
         required
         asFieldset
@@ -98,6 +99,7 @@ export function Step5Deadline({ form, onTurnstileTokenChange }: StepProps) {
       </FieldWrapper>
 
       <FieldWrapper
+        id="deadlineReason"
         label="O que está motivando esse prazo?"
         asFieldset
         error={errors.deadlineReason?.message}
@@ -152,6 +154,7 @@ export function Step5Deadline({ form, onTurnstileTokenChange }: StepProps) {
 
       {hasVehicle ? (
         <FieldWrapper
+          id="vehicleAvailability"
           label="Disponibilidade para deixar o(s) veículo(s) na Em Foco"
           required
           asFieldset

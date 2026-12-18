@@ -127,6 +127,91 @@ export function QualificationWizard() {
     });
   }, []);
 
+  const scrollToFirstErrorField = useCallback(
+    (stepId: (typeof FORM_STEPS)[number]["id"], fieldErrors: Record<string, string>) => {
+      const visualOrderByStep: Record<
+        (typeof FORM_STEPS)[number]["id"],
+        string[]
+      > = {
+        contact: [
+          "fullName",
+          "company",
+          "role",
+          "whatsapp",
+          "email",
+          "segment",
+          "segmentOther",
+          "howDidYouHear",
+          "howDidYouHearOther",
+        ],
+        need: [
+          "services",
+          "servicesOther",
+          "projectObjective",
+          "projectObjectiveOther",
+          "surfaceTypes",
+          "surfaceTypesOther",
+          "quantity",
+          "artworkStatus",
+          "projectDescription",
+          "importance",
+        ],
+        investment: ["hasBudgetDefined", "investmentRange", "paymentMethod"],
+        decision: [
+          "decisionRole",
+          "otherApprovers",
+          "otherApproversOther",
+          "approverContact",
+          "formalHiringProcess",
+        ],
+        deadline: [
+          "desiredDeadline",
+          "deadlineDate",
+          "deadlineReason",
+          "deadlineReasonOther",
+          "vehicleAvailability",
+          "contactAuthorization",
+        ],
+      };
+
+      const ordered = visualOrderByStep[stepId] ?? [];
+      const firstErrorField =
+        ordered.find((key) => Boolean(fieldErrors[key])) ??
+        Object.keys(fieldErrors)[0];
+
+      if (!firstErrorField) return;
+
+      window.requestAnimationFrame(() => {
+        const target =
+          document.getElementById(firstErrorField) ??
+          document.querySelector<HTMLElement>(
+            `[data-field="${firstErrorField}"]`,
+          );
+
+        if (!target) return;
+
+        target.scrollIntoView({
+          behavior: "smooth",
+          block: "center",
+        });
+
+        const focusable =
+          target.matches("input, textarea, select, button")
+            ? target
+            : target.querySelector<HTMLElement>(
+                "input, textarea, select, button",
+              ) ?? target;
+
+        try {
+          focusable.focus({ preventScroll: true });
+        } catch {
+          focusable.focus();
+        }
+      });
+    },
+    [],
+  );
+
   const validateAndAdvance = async () => {
     setSubmitError(null);
     const values = form.getValues();
@@ -150,11 +235,7 @@ export function QualificationWizard() {
         errorCount: errorEntries.length,
       });
 
-      const firstErrorField = errorEntries[0]?.[0];
-      if (firstErrorField) {
-        const el = document.getElementById(firstErrorField);
-        el?.focus();
-      }
+      scrollToFirstErrorField(currentStep.id, validation.fieldErrors);
       return;
     }
 
@@ -234,6 +315,7 @@ export function QualificationWizard() {
         stepName: currentStep.title,
         errorCount: errorEntries.length,
       });
+      scrollToFirstErrorField(currentStep.id, validation.fieldErrors);
       return;
     }
 
@@ -379,11 +461,11 @@ export function QualificationWizard() {
 
   return (
     <div className="min-h-screen w-full bg-[#111111] lg:grid lg:grid-cols-12">
-      {/* LEFT INSTITUTIONAL AREA (Desktop split & Mobile top header) */}
-      <aside className="relative flex flex-col justify-between overflow-hidden bg-carbon-weave px-6 py-8 text-white lg:col-span-5 lg:min-h-screen lg:px-10 lg:py-12 xl:px-14">
+      {/* LEFT INSTITUTIONAL AREA (Fixed sticky column on desktop, top header on mobile) */}
+      <aside className="relative flex flex-col justify-between overflow-hidden bg-carbon-weave px-6 py-8 text-white lg:sticky lg:top-0 lg:col-span-5 lg:h-screen lg:overflow-y-auto lg:px-10 lg:py-10 xl:px-14">
         <AutomotiveBackdrop />
 
-        <div className="relative z-10 space-y-8">
+        <div className="relative z-10 space-y-6">
           <BrandSignature variant="dark" />
 
           <div className="space-y-4">
@@ -477,7 +559,7 @@ export function QualificationWizard() {
       {/* RIGHT FORM AREA */}
       <main
         ref={stepPanelRef}
-        className="flex flex-1 flex-col justify-between bg-[#F5F5F5] px-4 py-6 sm:px-8 sm:py-10 lg:col-span-7 lg:min-h-screen lg:px-12 lg:py-12"
+        className="flex flex-1 flex-col justify-between bg-[#F5F5F5] px-4 pt-6 pb-16 sm:px-8 sm:pt-10 lg:col-span-7 lg:min-h-screen lg:px-12 lg:pt-12"
       >
         <div className="mx-auto w-full max-w-2xl">
           {/* Progress header */}

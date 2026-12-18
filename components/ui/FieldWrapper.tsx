@@ -26,7 +26,12 @@ export function FieldWrapper({
   const Container = asFieldset ? "fieldset" : "div";
 
   return (
-    <Container className={cn("space-y-2", className)}>
+    <Container
+      id={asFieldset ? id : undefined}
+      data-field={id}
+      tabIndex={asFieldset ? -1 : undefined}
+      className={cn("scroll-mt-8 space-y-2 focus:outline-none", className)}
+    >
       {asFieldset ? (
         <legend className="block text-sm font-semibold text-[#111111]">
           <span>{label}</span>

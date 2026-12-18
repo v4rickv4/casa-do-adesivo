@@ -28,14 +28,37 @@ describe("QualificationWizard UI Flow", () => {
     const user = userEvent.setup();
     render(<QualificationWizard />);
 
-    // Step 1: Try advancing empty -> shows validation errors
+    // Step 1: Try advancing empty -> shows validation errors and scrolls to first invalid field (fullName)
+    const scrollIntoViewSpy = vi.spyOn(
+      window.HTMLElement.prototype,
+      "scrollIntoView",
+    );
     await user.click(screen.getByRole("button", { name: /continuar/i }));
     expect(screen.getByText(/informe seu nome completo/i)).toBeInTheDocument();
+    await waitFor(() => {
+      expect(scrollIntoViewSpy).toHaveBeenCalled();
+    });
+    expect(scrollIntoViewSpy.mock.instances[0]).toBe(
+      document.getElementById("fullName"),
+    );
 
     await user.type(screen.getByLabelText(/nome completo/i), "Maria Oliveira");
     await user.type(screen.getByLabelText(/whatsapp com ddd/i), "11988776655");
     expect(screen.getByLabelText(/whatsapp com ddd/i)).toHaveValue(
       "(11) 98877-6655",
+    );
+
+    // Try advancing without selecting required radio fieldset (segment) -> scrolls to #segment
+    scrollIntoViewSpy.mockClear();
+    await user.click(screen.getByRole("button", { name: /continuar/i }));
+    expect(
+      screen.getByText(/selecione o segmento da empresa/i),
+    ).toBeInTheDocument();
+    await waitFor(() => {
+      expect(scrollIntoViewSpy).toHaveBeenCalled();
+    });
+    expect(scrollIntoViewSpy.mock.instances[0]).toBe(
+      document.getElementById("segment"),
     );
 
     await user.click(screen.getByRole("radio", { name: "Comércio e varejo" }));
