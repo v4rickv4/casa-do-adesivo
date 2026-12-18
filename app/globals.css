@@ -1,26 +1,82 @@
 @import "tailwindcss";
 
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  --brand-black: #111111;
+  --brand-black-secondary: #181818;
+  --brand-gray-dark: #292929;
+  --brand-gray-light: #f5f5f5;
+  --brand-white: #ffffff;
+  --brand-metallic: #a3a3a3;
+  --brand-success: #16a34a;
+  --brand-error: #dc2626;
 }
 
 @theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+  --color-background: var(--brand-gray-light);
+  --color-foreground: var(--brand-black);
+  --font-heading: var(--font-montserrat);
+  --font-sans: var(--font-inter);
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+html {
+  scroll-behavior: smooth;
 }
 
 body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  background-color: var(--brand-black);
+  color: var(--brand-black);
+  font-family: var(--font-inter), system-ui, -apple-system, sans-serif;
+  -webkit-font-smoothing: antialiased;
+}
+
+h1,
+h2,
+h3,
+h4,
+.font-heading {
+  font-family: var(--font-montserrat), var(--font-inter), system-ui, sans-serif;
+}
+
+/* Subtle CSS-only carbon fiber weave for automotive precision aesthetic */
+.bg-carbon-weave {
+  background-color: #111111;
+  background-image:
+    linear-gradient(27deg, #161616 5px, transparent 5px),
+    linear-gradient(207deg, #161616 5px, transparent 5px),
+    linear-gradient(27deg, #1c1c1c 5px, transparent 5px),
+    linear-gradient(207deg, #1c1c1c 5px, transparent 5px),
+    linear-gradient(90deg, #141414 10px, transparent 10px),
+    linear-gradient(
+      #151515 25%,
+      #121212 25%,
+      #121212 50%,
+      transparent 50%,
+      transparent 75%,
+      #1a1a1a 75%,
+      #1a1a1a
+    );
+  background-size: 20px 20px;
+  background-position:
+    0 5px,
+    10px 0,
+    0 10px,
+    10px 5px,
+    0 0,
+    0 0;
+}
+
+/* Subtle brushed metallic sheen border */
+.metallic-hairline {
+  border-color: rgba(163, 163, 163, 0.22);
+}
+
+/* Accessible focus ring across all interactive elements */
+.focus-ring-brand:focus-visible {
+  outline: 2px solid #111111;
+  outline-offset: 2px;
+}
+
+.focus-ring-light:focus-visible {
+  outline: 2px solid #ffffff;
+  outline-offset: 2px;
 }

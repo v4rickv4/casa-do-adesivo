@@ -1,36 +1,46 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Casa do Adesivo / Em Foco — Formulário Inteligente de Qualificação
 
-## Getting Started
+Aplicação web profissional em **Next.js (App Router)**, **React**, **TypeScript**, **Tailwind CSS**, **React Hook Form**, **Zod** e **Framer Motion** para captação, qualificação comercial em 5 etapas, rastreamento de mídia (UTMs/GCLID/FBCLID), Google Tag Manager (Consent Mode v2) e integração direta com o **Kommo CRM API v4**.
 
-First, run the development server:
+## Stack Tecnológica
+
+- **Framework:** Next.js 16 (App Router + Route Handlers)
+- **UI & Animações:** React 19, Tailwind CSS v4, Lucide Icons, Framer Motion
+- **Formulário & Validação:** React Hook Form + Zod (frontend e backend)
+- **CRM:** Kommo API v4 (contatos nativos `PHONE`/`EMAIL`, empresas, leads, descoberta automática de `tracking_data` e nota estruturada `common`)
+- **Analytics & Mídia:** Google Tag Manager (`window.dataLayer`) + Google Consent Mode v2
+- **Qualidade & Testes:** ESLint, TypeScript, Vitest + Testing Library, Playwright
+
+## Execução Local
 
 ```bash
+cp .env.example .env.local
+npm install
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Abra `http://localhost:3000`. Quando `KOMMO_SUBDOMAIN` e `KOMMO_ACCESS_TOKEN` não estiverem configurados em `APP_ENV=development`, o envio executa em **modo simulado de desenvolvimento** sem criar leads reais.
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+## Scripts Principais
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+```bash
+npm run dev             # Servidor de desenvolvimento
+npm run build           # Build de produção Next.js
+npm run start           # Servidor de produção
+npm run typecheck       # Verificação de tipos TypeScript
+npm run lint            # ESLint
+npm test                # Testes unitários e de integração (Vitest)
+npm run test:e2e        # Testes end-to-end desktop e mobile (Playwright)
+npm run kommo:check     # Valida autenticação e conexão com a conta Kommo
+npm run kommo:discover  # Lista funis, etapas, usuários e campos nativos tracking_data
+npm run kommo:validate  # Valida funil/etapa e detecta campos obrigatórios impeditivos no CRM
+```
 
-## Learn More
+## Documentação
 
-To learn more about Next.js, take a look at the following resources:
-
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
-
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
-
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+- [Arquitetura e recuperação de falhas parciais](docs/architecture.md)
+- [Integração Kommo API v4](docs/kommo-integration.md)
+- [Estrutura de dados e nota no CRM](docs/field-mapping.md)
+- [Rastreamento, UTMs e Google Tag Manager](docs/tracking.md)
+- [Privacidade e segurança](docs/privacy.md)
+- [Passo a passo de deploy e homologação](docs/deployment.md)
